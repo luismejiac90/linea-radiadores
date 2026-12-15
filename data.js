@@ -155,7 +155,7 @@ window.RIS = (function () {
       ]
     },
     {
-      id: "laser", n: 3, name: "Corte láser de tubos (Línea 2)", short: "Corte láser", prov: { origen: "Internacional", nombre: "Horse Weld" },
+      id: "laser", n: 3, name: "Corte láser de perfiles (Línea 2)", short: "Corte láser", prov: { origen: "Internacional", nombre: "Horse Weld" },
       funcion: "Corta los tubos colectores a longitud y abre las perforaciones para conectar paneles y accesorios según el diseño.",
       cantidad: "1 máquina.", automatizacion: "Automática.",
       capacidad: [ { v: "20 tubos/h · 2 operadores", tipo: "vsm", cite: { s: "vsm", loc: "Cutter laser machine, pág. 1" } } ],
@@ -163,7 +163,8 @@ window.RIS = (function () {
       servicios: { spec: true },
       proveedor: "Referencia: Horse Weld / Trinfar.",
       interfaces: "Entrada: tubería. Salida: tubos a posicionamiento y ensamble, vía FIFO de tubería.",
-      estado: "cot", img: "assets/eq/laser.jpg",
+      estado: "cot", img: "assets/eq/laser.jpg", imgs: [ { src: "assets/eq/laser.jpg", cap: "Corte láser de perfiles (Equip List)" } ],
+      video: { src: "assets/video/corte-laser-perfiles.mp4", poster: "assets/video/corte-laser-perfiles-poster.jpg", cap: "Operación corte láser de perfiles (11 s)" },
       precio: { v: 32000, cur: "USD", base: "Precio de lista", cite: { s: "matriz", loc: "Equip List!H27" } },
       fuentes: [ { s: "matriz", loc: "Equip List!fila 27" }, { s: "vsm", loc: "pág. 1" } ], notas: []
     },

@@ -130,7 +130,7 @@ function renderStation(s) {
         ${s.wide ? `<div class="media-wide">${(s.imgs || []).map(f => `<figure class="fig"><img src="${esc(f.src)}" alt="${esc(f.cap)}" loading="lazy" data-zoom="${esc(f.cap)}"><figcaption>${esc(f.cap)}</figcaption></figure>`).join("")}${s.video ? `<figure class="fig vid"><video controls preload="none" playsinline poster="${esc(s.video.poster)}" src="${esc(s.video.src)}"></video><figcaption>${esc(s.video.cap)}</figcaption></figure>` : ""}</div>` : ""}
         ${items}
       </div>
-      ${s.img && !s.wide ? `<div class="figs">${(s.imgs || [{ src: s.img, cap: "Imagen: Equip List, columna G o figura incrustada." }]).map(f => `<figure class="fig"><img src="${esc(f.src)}" alt="${esc(f.cap || s.name)}" loading="lazy" data-zoom="${esc(f.cap || s.name)}"><figcaption>${esc(f.cap)}</figcaption></figure>`).join("")}</div>` : ""}
+      ${s.img && !s.wide ? `<div class="figs">${(s.imgs || [{ src: s.img, cap: "Imagen: Equip List, columna G o figura incrustada." }]).map(f => `<figure class="fig"><img src="${esc(f.src)}" alt="${esc(f.cap || s.name)}" loading="lazy" data-zoom="${esc(f.cap || s.name)}"><figcaption>${esc(f.cap)}</figcaption></figure>`).join("")}${s.video ? `<figure class="fig vid side"><video controls preload="none" playsinline poster="${esc(s.video.poster)}" src="${esc(s.video.src)}"></video><figcaption>${esc(s.video.cap)}</figcaption></figure>` : ""}</div>` : ""}
     </div>
   </details>`;
 }
