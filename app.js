@@ -114,7 +114,7 @@ function renderStation(s) {
       <div>
         <dl class="fields">
           ${fieldRow("Función", esc(s.funcion))}
-          ${fieldRow("Cantidad", (Array.isArray(s.cantidad) ? `<ul class="qtylist">${s.cantidad.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : val(s.cantidad)) + (s.cantidadList ? `<div class="spec qty"><b>${esc(s.cantidadList.title)}</b><ul>${s.cantidadList.items.map(i => `<li><span>${esc(i[0])}:</span> <b>${esc(i[1])}</b></li>`).join("")}</ul></div>` : "") + (s.cantidadTipo ? " " + dtag(s.cantidadTipo) + cite(s.cantidadCite) : ""))}
+          ${fieldRow("Cantidad", (Array.isArray(s.cantidad) ? `<ul class="qtylist">${s.cantidad.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : val(s.cantidad)) + (s.cantidadList ? `<div class="qtygrid">${[].concat(s.cantidadList).map(L => `<div class="spec qty"><b>${esc(L.title)}</b><ul>${L.items.map(i => `<li><span>${esc(i[0])}:</span> <b>${esc(i[1])}</b></li>`).join("")}</ul></div>`).join("")}</div>` : "") + (s.cantidadTipo ? " " + dtag(s.cantidadTipo) + cite(s.cantidadCite) : ""))}
           ${fieldRow("Automatización", val(s.automatizacion))}
           ${fieldRow("Capacidad y unidad", caps + (s.proceso ? procesoHTML(s.proceso) : ""))}
           ${fieldRow("Dimensiones", typed(s.dimensiones))}

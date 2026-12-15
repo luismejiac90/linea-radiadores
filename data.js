@@ -261,7 +261,10 @@ window.RIS = (function () {
       id: "pintura", n: 8, name: "Pintura electrostática (Línea 4)", short: "Pintura y curado", prov: { origen: "Nacional", nombre: "SIFAP" },
       funcion: "Aplicación electrostática de imprimante y acabado en colores diferentes (bicapa obligatoria), con horno de curado de ambas capas y puentes grúa para la transferencia entre etapas.",
       cantidad: "01 Cabina de pintura (contiene conveyor automático, 01 cabina de pintura manual y 01 horno de curado).",
-      cantidadList: { title: "Horno", items: [ ["Modelo", "HPB 904PD"], ["Operación", "Automático"], ["Tecnología", "Convección forzada"], ["Capacidad", "700.000 NTU/h"], ["Temperatura máxima", "220 °C"], ["Control", "Tablero eléctrico"] ] },
+      cantidadList: [
+        { title: "Cabina", items: [ ["Modelo", "CL1 4500 2P"], ["Operación", "Aplicación manual"], ["Tecnología", "Equipos Sames Invocart VT"], ["Capacidad", "Caudal de 12.000 m³/h con 02 ciclones automáticos de extracción"], ["Control", "Tablero eléctrico con pantalla touch"], ["Filtros", "Limpieza automática por pulsos"] ] },
+        { title: "Horno", items: [ ["Modelo", "HPB 904PD"], ["Operación", "Automático"], ["Tecnología", "Convección forzada"], ["Capacidad", "700.000 NTU/h"], ["Temperatura máxima", "220 °C"], ["Control", "Tablero eléctrico"] ] }
+      ],
       automatizacion: "Línea semiautomática (línea de conveyor automática, aplicación de pintura manual y curado por lotes).",
       capacidad: [
         { v: "15 radiadores bicapa completamente curados por turno de 8 h (criterio SAT)", tipo: "req", cite: { s: "pintura", loc: "Base de evaluación!C4" } },

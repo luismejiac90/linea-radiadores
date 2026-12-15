@@ -438,3 +438,6 @@ tr.muted td{color:var(--mute)}
 .media-wide.gal .fig:nth-child(-n+2) img{height:380px;object-fit:cover}
 @media(max-width:700px){.media-wide.gal .fig:nth-child(-n+2) img{height:auto}}
 ul.qtylist{margin:0;padding-left:18px}ul.qtylist li{margin:2px 0}
+.qtygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+.qtygrid .spec.qty{margin-top:0}
+@media(max-width:700px){.qtygrid{grid-template-columns:minmax(0,1fr)}}
