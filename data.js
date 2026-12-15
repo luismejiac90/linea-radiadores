@@ -57,6 +57,7 @@ window.RIS = (function () {
     primer:  { file: "Primer cambio.docx", note: "Definición del alcance: qué hace la planta, propósito, producto, composición y capacidad de diseño.", url: "", local: "", status: "doc" },
     siemens: { file: "Plano Siemens LDTXX610206 (ldtxx610206_198984.pdf)", note: "Radiador tipo tubo de referencia para el piloto: 18 elementos 1.500 × 520 mm, colectores DN80 L = 872 mm. Emisión 15/05/2024.", url: "", local: "fuentes/Plano_Siemens_LDTXX610206.pdf", status: "doc" },
     soe:     { file: "Flujo de solicitudes SOE (aclaración RIS, 14-dic-2026)", note: "SDC-176022, SDC-202759, SDC-200957 y SDC-202871.", url: "", local: "", status: "doc" },
+    limpieza: { file: "Proceso de limpieza Radiadores.docx", note: "Etapas, tratamientos y tiempos estimados de la limpieza química por inmersión.", url: "", local: "", status: "doc" },
     ris:     { file: "Instrucción RIS del 15-dic-2026", note: "Correcciones y criterios confirmados por RIS para esta web (capacidades VSM, criterio SAT, procesos SOE, responsables).", url: "", local: "", status: "doc" }
   };
 
@@ -224,16 +225,36 @@ window.RIS = (function () {
       notas: [ { t: "info", x: "El VSM y el layout rotulan esta estación como «FAT TEST». Es la prueba de hermeticidad de producción, distinta del FAT contractual de los equipos." } ]
     },
     {
-      id: "quimica", n: 7, name: "Limpieza química", short: "Limpieza química", prov: { origen: "Nacional", nombre: "SIFAP" },
+      id: "quimica", n: 7, name: "Limpieza química", short: "Limpieza química", prov: { origen: "Nacional", nombre: "Equintec, INBRONCO, Morga & SIFAP" },
       funcion: "Tratamiento químico por inmersión (ataque/etching) como preparación superficial del radiador. El granallado está excluido.",
-      cantidad: "1 poza.", automatizacion: "Manual.",
-      capacidad: null,
-      dimensiones: null, servicios: { spec: true },
+      cantidad: "06 tanques o pozos para desengrase, tratamientos y enjuagues.", automatizacion: "Manual.",
+      capacidad: [ { v: "Un radiador por cada ciclo; el izaje posee una capacidad de 1 t.", tipo: "req", cite: { s: "ris", loc: "Limpieza química" } } ],
+      proceso: {
+        title: "Proceso de limpieza de radiadores",
+        cite: { s: "limpieza", loc: "Tabla de etapas" },
+        rows: [
+          [1, "Desengrase", "120–180 s", "Eliminar aceites, grasas y contaminantes"],
+          [2, "Primer enjuague", "30–60 s", "Retirar residuos del desengrasante"],
+          [3, "Segundo enjuague", "30–60 s", "Reducir contaminación química residual"],
+          [4, "Tratamiento con silano", "90–150 s", "Generar una capa de conversión para favorecer la adherencia"],
+          [5, "Enjuague", "30–60 s", "Retirar residuos del tratamiento"],
+          [6, "Enjuague con agua caliente", "30–60 s", "Completar la limpieza antes del secado"]
+        ],
+        total: "Tiempo total en tanques: 330–570 s (≈ 5,5 a 9,5 min por ciclo)"
+      },
+      dimensiones: { v: "Área: 25 m × 4 m × 3 m · cada tanque: 1,7 m × 2,8 m × 3,5 m", tipo: "req", cite: { s: "ris", loc: "Limpieza química" } },
+      servicios: { list: [
+        { k: "Alimentación eléctrica del equipo", v: "460 V ±10 %" },
+        { k: "Frecuencia", v: "60 Hz" },
+        { k: "Aire comprimido", v: "6 a 8 bar · HR 85 %" },
+        { k: "Productos químicos", v: "Desengrasante y tratamiento con silano" },
+        { k: "Cámara salina", v: "Por confirmar" }
+      ] },
       proveedor: "Obra civil (adecuaciones). Proceso químico en evaluación con SOE.",
       interfaces: "Entrada: radiador probado. Salida: cabina de pintura.",
       estado: "soe", img: null,
-      precio: { v: 66000000, cur: "COP", base: "Construcción de poza de limpieza, valor 2027 sin IVA (≈ USD 19.701 a TRM 3.350)", cite: { s: "matriz", loc: "Area adjustments!G10" } },
-      fuentes: [ { s: "matriz", loc: "Equip List!fila 33 · Area adjustments!fila 10" }, { s: "pintura", loc: "Base de evaluación!C3" } ],
+      precio: { text: "Pendiente por Oferta Nacional" },
+      fuentes: [ { s: "limpieza", loc: "Tabla de etapas" }, { s: "matriz", loc: "Equip List!fila 33 · Area adjustments!fila 10" }, { s: "pintura", loc: "Base de evaluación!C3" } ],
       notas: [ { t: "info", x: "Equip List (fila 33) registra la poza con valor 0: «Considerado en la obra civil»." } ]
     },
     {

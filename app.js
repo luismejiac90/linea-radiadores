@@ -82,7 +82,13 @@ function specHTML(extra, only) {
     <ul>${its.map(i => `<li><span>${esc(i.k)}:</span> <b>${esc(i.v)}</b></li>`).join("")}</ul>
     ${only ? "" : `<p class="spec-rule">${esc(S.rule)}</p>`}${extra ? `<p class="small muted">${esc(extra)}</p>` : ""}</div>`;
 }
-function typed(x) { if (x && x.spec) return specHTML(x.extra, x.only); return x == null ? PEND : `<span class="line">${esc(x.v)} ${dtag(x.tipo)} ${cite(x.cite)}</span>`; }
+function typed(x) { if (x && x.list) return `<div class="spec"><b>Especificaciones del equipo</b><ul>${x.list.map(i => `<li><span>${esc(i.k)}:</span> <b>${esc(i.v)}</b></li>`).join("")}</ul></div>`; if (x && x.spec) return specHTML(x.extra, x.only); return x == null ? PEND : `<span class="line">${esc(x.v)} ${dtag(x.tipo)} ${cite(x.cite)}</span>`; }
+function procesoHTML(p) {
+  return `<div class="proc-tbl"><div class="proc-h"><b>${esc(p.title)}</b> ${cite(p.cite)}</div>
+    <div class="scroll"><table class="stack"><thead><tr><th class="num">Etapa</th><th>Tratamiento</th><th>Tiempo estimado</th><th>Función</th></tr></thead>
+    <tbody>${p.rows.map(r => `<tr><td class="num"><span class="stepn">${r[0]}</span></td><td><b>${esc(r[1])}</b></td><td class="nowrap">${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join("")}</tbody></table></div>
+    ${p.total ? `<p class="small muted proc-tot">${esc(p.total)}</p>` : ""}</div>`;
+}
 function renderStation(s) {
   const caps = s.capacidad ? s.capacidad.map(typed).join("") : PEND;
   const items = s.items ? `
@@ -110,11 +116,11 @@ function renderStation(s) {
           ${fieldRow("Función", esc(s.funcion))}
           ${fieldRow("Cantidad", val(s.cantidad) + (s.cantidadTipo ? " " + dtag(s.cantidadTipo) + cite(s.cantidadCite) : ""))}
           ${fieldRow("Automatización", val(s.automatizacion))}
-          ${fieldRow("Capacidad y unidad", caps)}
+          ${fieldRow("Capacidad y unidad", caps + (s.proceso ? procesoHTML(s.proceso) : ""))}
           ${fieldRow("Dimensiones", typed(s.dimensiones))}
           ${fieldRow("Servicios", typed(s.servicios))}
           ${s.prov ? fieldRow("Proveedor", `<b>${esc(s.prov.origen)} | ${esc(s.prov.nombre)}</b>`) : ""}${fieldRow("Proveedor de referencia", val(s.proveedor))}
-          ${s.precio ? fieldRow("Valor", `${money(s.precio.v, s.precio.cur)} <span class="small muted">· ${esc(s.precio.base)}</span> ${cite(s.precio.cite)}`) : ""}
+          ${s.precio ? fieldRow("Valor", s.precio.text ? `<span class="pend-txt">${esc(s.precio.text)}</span>` : `${money(s.precio.v, s.precio.cur)} <span class="small muted">· ${esc(s.precio.base)}</span> ${cite(s.precio.cite)}`) : ""}
           ${fieldRow("Interfaces", val(s.interfaces))}
           ${fieldRow("Estado", badge(s.estado))}
           ${fieldRow("Fuente", s.fuentes.map(cite).join(" "))}
