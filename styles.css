@@ -441,3 +441,4 @@ ul.qtylist{margin:0;padding-left:18px}ul.qtylist li{margin:2px 0}
 .qtygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
 .qtygrid .spec.qty{margin-top:0}
 @media(max-width:700px){.qtygrid{grid-template-columns:minmax(0,1fr)}}
+.top h1{max-width:none;margin-top:14px;letter-spacing:.01em}

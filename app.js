@@ -27,7 +27,6 @@ const val = (x, fmt = v => esc(v)) => x == null ? PEND : fmt(x);
 
 /* ---------------- Header ---------------- */
 const H = R.HEADER, SC = R.SCOPE;
-$("#h-org").textContent = H.org;
 $("#h-title").textContent = H.title;
 const nextDec = R.DECISIONS.find(d => d.next) || R.DECISIONS[0];
 $("#h-facts").innerHTML = [

@@ -65,7 +65,7 @@ window.RIS = (function () {
   /* ---------- Encabezado ---------- */
   const HEADER = {
     org: "RELIANZ Industrial Solutions (RIS)",
-    title: "Proyecto Línea de fabricación de radiadores para transformadores",
+    title: "PROYECTO PLANTA RADIADORES PARA TRANSFORMADORES",
     scope: "Radiadores tipo tubo para transformadores refrigerados por aceite. Tipo manzana: posible expansión futura.",
     location: "SE Galapa",
     budget: { v: 2100000, cur: "USD", cite: { s: "charter", loc: "Presupuesto aprobado" } },
