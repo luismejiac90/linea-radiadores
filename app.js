@@ -33,7 +33,7 @@ const nextDec = R.DECISIONS.find(d => d.next) || R.DECISIONS[0];
 $("#h-facts").innerHTML = [
   ["Producto", "Radiadores", esc("Para transformadores refrigerados por aceite")],
   ["Ubicación", "SE Galapa", `${esc("Área pendiente por aprobación del equipo SE y directivos")}<br><a class="hlink" href="${esc(H.mapUrl)}" target="_blank" rel="noopener">Ver ubicación en Google Maps ↗</a>`],
-  ["Equipo del proyecto", `<ul class="team">${H.team.map(n => `<li>${esc(n)}</li>`).join("")}</ul>`, ""],
+  ["Equipo del proyecto", H.team.length > 1 ? `<ul class="team">${H.team.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : esc(H.team[0]), ""],
   ["Próxima decisión", `<a href="#abastecimiento" class="hlink">${esc(nextDec.title)}</a>`, esc(nextDec.owner ? "Responsable: " + nextDec.owner : "Responsable por confirmar")]
 ].map(([a, b, c]) => `<div><dt>${a}</dt><dd>${b}${c ? `<small>${c}</small>` : ""}</dd></div>`).join("");
 $("#h-meta").textContent = `Capacidad de diseño: 200 radiadores/mes · ${H.startup} · Actualizado: ${H.updated}`;
@@ -651,9 +651,9 @@ function arrowNav(container, sel, act) {
     if (n != null) { e.preventDefault(); act(items[n]); }
   });
 }
-const TABS = ["equipos", "abastecimiento", "layout-vsm", "financiero"];
+const TABS = ["home", "equipos", "abastecimiento", "layout-vsm", "financiero"];
 function go(id, focus) {
-  if (!TABS.includes(id)) id = "equipos";
+  if (!TABS.includes(id)) id = "home";
   $$("#tablist [role=tab]").forEach(b => { const on = b.dataset.tab === id; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
   TABS.forEach(t => $("#panel-" + t).hidden = t !== id);
   if (location.hash.slice(1) !== id) { try { history.replaceState(null, "", "#" + id); } catch (e) {} }
@@ -663,5 +663,5 @@ function go(id, focus) {
 $$("#tablist [role=tab]").forEach(b => b.addEventListener("click", () => go(b.dataset.tab)));
 arrowNav($("#tablist"), "[role=tab]", b => go(b.dataset.tab, true));
 addEventListener("hashchange", () => go(location.hash.slice(1)));
-go(location.hash.slice(1) || "equipos");
+go(location.hash.slice(1) || "home");
 }

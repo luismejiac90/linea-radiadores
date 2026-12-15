@@ -73,7 +73,7 @@ window.RIS = (function () {
     startup: "Puesta en marcha: se definirá en el Plan Detallado de Trabajo (PDT)",
     updated: "15-dic-2026",
     mapUrl: "https://maps.app.goo.gl/WM7Lj1qRxMJZKDXq8",
-    team: [ "Carlos Gavilanes", "Leinnss Betancour", "Jair Orellano", "Alfredo Granados", "Luis Duchesne", "Luis Mejia" ]
+    team: [ "Proyectos especiales RIS" ]
   };
 
   /* ---------- Decisiones para avanzar a compra ----------

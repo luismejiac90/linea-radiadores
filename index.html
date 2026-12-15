@@ -24,10 +24,9 @@
   </div>
 </header>
 
-<section class="scope" id="scope" aria-label="Alcance del proyecto"></section>
-
 <nav class="tabs" aria-label="Secciones">
   <div class="wrap" role="tablist" id="tablist">
+    <button role="tab" id="tab-home" aria-controls="panel-home" data-tab="home">Home</button>
     <button role="tab" id="tab-equipos" aria-controls="panel-equipos" data-tab="equipos">Equipos y proceso</button>
     <button role="tab" id="tab-abastecimiento" aria-controls="panel-abastecimiento" data-tab="abastecimiento">Abastecimiento</button>
     <button role="tab" id="tab-layout-vsm" aria-controls="panel-layout-vsm" data-tab="layout-vsm">Planos &amp; Flujo VSM</button>
@@ -35,8 +34,10 @@
   </div>
 </nav>
 
+<section role="tabpanel" id="panel-home" aria-labelledby="tab-home" tabindex="0"><section class="scope" id="scope" aria-label="Alcance del proyecto"></section></section>
+
 <main id="main" class="wrap">
-  <section role="tabpanel" id="panel-equipos" aria-labelledby="tab-equipos" tabindex="0"></section>
+  <section role="tabpanel" id="panel-equipos" aria-labelledby="tab-equipos" tabindex="0" hidden></section>
   <section role="tabpanel" id="panel-abastecimiento" aria-labelledby="tab-abastecimiento" tabindex="0" hidden></section>
   <section role="tabpanel" id="panel-layout-vsm" aria-labelledby="tab-layout-vsm" tabindex="0" hidden></section>
   <section role="tabpanel" id="panel-financiero" aria-labelledby="tab-financiero" tabindex="0" hidden></section>
