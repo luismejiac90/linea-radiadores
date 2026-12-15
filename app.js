@@ -136,7 +136,7 @@ function renderStation(s) {
 $("#panel-equipos").innerHTML = `
   <div class="sec">
     <h2>Flujo de proceso: de bobina y tubería al radiador terminado</h2>
-    <p class="lead">Diez estaciones de la línea de radiadores tipo tubo según la hoja «Equip List». Seleccione una estación para abrir su ficha.</p>
+    <p class="lead">Nueve estaciones de la línea de radiadores según la hoja «Equip List». Seleccione una estación para abrir su ficha.</p>
     <div class="flow" role="list">${R.STATIONS.map(s => `<button role="listitem" data-st="${s.id}"><span class="n">${String(s.n).padStart(2, "0")}</span><span class="nm">${esc(s.short)}</span>${badge(s.estado, true)}${s.prov ? `<span class="pv"><b>Proveedor:</b> ${esc(s.prov.origen)} | ${esc(s.prov.nombre)}</span>` : ""}</button>`).join("")}</div>
     <div class="legend"><b>Tipo de dato:</b> ${Object.keys(R.DATATYPE).map(dtag).join(" ")}</div>
     <div class="spec-banner">${specHTML("Aplica a todos los equipos de la línea; la ficha de cada estación lo repite en «Servicios».")}</div>

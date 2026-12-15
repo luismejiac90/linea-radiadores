@@ -225,7 +225,7 @@ window.RIS = (function () {
       notas: [ { t: "info", x: "El VSM y el layout rotulan esta estación como «FAT TEST». Es la prueba de hermeticidad de producción, distinta del FAT contractual de los equipos." } ]
     },
     {
-      id: "quimica", n: 7, name: "Limpieza química", short: "Limpieza química", prov: { origen: "Nacional", nombre: "Equintec, INBRONCO, Morga & SIFAP" },
+      id: "quimica", n: 7, name: "Limpieza química (Línea 4)", short: "Limpieza química", prov: { origen: "Nacional", nombre: "Equintec, INBRONCO, Morga & SIFAP" },
       funcion: "Tratamiento químico por inmersión (ataque/etching) como preparación superficial del radiador. El granallado está excluido.",
       cantidad: "06 tanques o pozos para desengrase, tratamientos y enjuagues.", automatizacion: "Manual.",
       capacidad: [ { v: "Un radiador por cada ciclo; el izaje posee una capacidad de 1 t.", tipo: "req", cite: { s: "ris", loc: "Limpieza química" } } ],
@@ -258,45 +258,34 @@ window.RIS = (function () {
       notas: [ { t: "info", x: "Equip List (fila 33) registra la poza con valor 0: «Considerado en la obra civil»." } ]
     },
     {
-      id: "pintura", n: 8, name: "Pintura electrostática bicapa", short: "Pintura", prov: { origen: "Nacional", nombre: "SIFAP" },
-      funcion: "Aplicación electrostática de imprimante y acabado en colores diferentes (bicapa obligatoria).",
-      cantidad: "1 cabina (configuración en evaluación).", automatizacion: "Manual o semiautomática escalable (preferencia RIS).",
+      id: "pintura", n: 8, name: "Pintura electrostática (Línea 4)", short: "Pintura y curado", prov: { origen: "Nacional", nombre: "SIFAP" },
+      funcion: "Aplicación electrostática de imprimante y acabado en colores diferentes (bicapa obligatoria), con horno de curado de ambas capas y puentes grúa para la transferencia entre etapas.",
+      cantidad: "1 cabina (configuración en evaluación) + 1 horno de curado + puentes grúa.", automatizacion: "Manual o semiautomática escalable (preferencia RIS).",
       capacidad: [
         { v: "15 radiadores bicapa completamente curados por turno de 8 h (criterio SAT)", tipo: "req", cite: { s: "pintura", loc: "Base de evaluación!C4" } },
         { v: "2 turnos → 30 radiadores/día · 1,875 radiadores/h · takt 32 min", tipo: "calc", cite: { s: "pintura", loc: "Capacidad de producción!B10:B11" } },
+        { v: "Curado: ambas capas completamente curadas dentro del criterio de 15 radiadores/turno", tipo: "req", cite: { s: "pintura", loc: "Capacidad de producción!B9" } },
         { v: "VSM original: 15 Radiator/h · 4 operadores (corregido al criterio SAT)", tipo: "vsm", cite: { s: "vsm", loc: "Coating and curate line, pág. 1" } }
       ],
       dimensiones: { v: "Área disponible 25 × 10 m · pieza máx. 1.500 × 520 × 900 mm · masa 280 kg", tipo: "req", cite: { s: "pintura", loc: "Base de evaluación!C12, C15, C16" } },
-      servicios: { spec: true, extra: "Horno eléctrico preferido · pistolas de 60–100 kV, transferencia > 85 %." },
+      servicios: { spec: true, extra: "Horno de curado eléctrico preferido · pistolas de 60–100 kV, transferencia > 85 %. La gelificación intermedia no es exigida por RIS (confirmar con fichas técnicas)." },
       proveedor: "Equip List: SIFAP / Neumática del Caribe. Evaluación SOE: IMBronko, Equintec, Grupo Morga, SIFAP, Hebei Hanna.",
-      interfaces: "Entrada: preparación química. Salida: horno de curado y almacenamiento.",
+      interfaces: "Entrada: limpieza química. Salida: almacenamiento (FIFO) y despacho.",
       estado: "soe", img: "assets/eq/paintbooth.jpg",
       precio: { v: 200000, cur: "USD", base: "Presupuesto de referencia (inversión total objetivo)", cite: { s: "pintura", loc: "Base de evaluación!C18" } },
-      fuentes: [ { s: "pintura", loc: "Base de evaluación" }, { s: "matriz", loc: "Equip List!filas 32-36" }, { s: "vsm", loc: "pág. 1" } ],
+      fuentes: [ { s: "pintura", loc: "Base de evaluación · Ofertas!fila 8" }, { s: "matriz", loc: "Equip List!filas 32-36" }, { s: "vsm", loc: "pág. 1" } ],
       notas: [
         { t: "disc", x: "Equip List estima la Línea 4 en USD 180.000 (H32); la matriz V6 fija USD 200.000 como referencia. Se usa USD 200.000; la diferencia queda para conciliación." },
         { t: "disc", x: "Equip List (fila 34) describe un «sistema de pintura electrostática húmeda» que aplica polvo. Tecnología pendiente de validación." }
       ]
     },
     {
-      id: "curado", n: 9, name: "Curado", short: "Curado", prov: { origen: "Nacional", nombre: "SIFAP" },
-      funcion: "Horno de curado de ambas capas. Puentes grúa para transferencia entre etapas.",
-      cantidad: "1 horno + puentes grúa.", automatizacion: "Según oferta seleccionada.",
-      capacidad: [ { v: "Ambas capas completamente curadas dentro del criterio de 15 radiadores/turno", tipo: "req", cite: { s: "pintura", loc: "Capacidad de producción!B9" } } ],
-      dimensiones: null,
-      servicios: { spec: true, extra: "Preferencia: horno eléctrico. La gelificación intermedia no es exigida por RIS (confirmar con fichas técnicas)." },
-      proveedor: "Incluido en el paquete de pintura.",
-      interfaces: "Entrada: cabina. Salida: almacenamiento (FIFO).",
-      estado: "soe", img: null,
-      fuentes: [ { s: "matriz", loc: "Equip List!filas 35-36" }, { s: "pintura", loc: "Ofertas!fila 8" } ], notas: []
-    },
-    {
-      id: "despacho", n: 10, name: "Fixture / Logística", short: "Fixture / Logística", prov: { origen: "Nacional", nombre: "Relianz HWE" },
+      id: "despacho", n: 9, name: "Fixture / Logística", short: "Fixture / Logística", prov: { origen: "Nacional", nombre: "Relianz HWE" },
       funcion: "Fixtures de manipulación e izaje, logística interna, almacenamiento temporal y despacho del radiador terminado al cliente.",
       cantidad: "1 zona de almacenamiento + despacho.", automatizacion: "Manual.",
       capacidad: [ { v: "Pendiente en el VSM · 1 operador en almacenamiento y 1 en despacho", tipo: "vsm", cite: { s: "vsm", loc: "Storage / Despacho, pág. 1" } } ],
       dimensiones: null, servicios: { spec: true }, proveedor: "No aplica.",
-      interfaces: "Entrada: curado (FIFO). Salida: cliente (flujo directo).",
+      interfaces: "Entrada: pintura y curado (FIFO). Salida: cliente (flujo directo).",
       estado: "soe", img: null,
       fuentes: [ { s: "vsm", loc: "pág. 1" }, { s: "layout", loc: "RIS 3-2" } ], notas: []
     }
@@ -556,7 +545,7 @@ window.RIS = (function () {
       { id: "almpan", k: "Almacenamiento de paneles", r: [16, 50.5, 26.5, 8.5] },
       { id: "ensamble", k: "Ensamble de paneles", r: [20.5, 36.3, 12, 6.3] },
       { id: "soldadura", k: "Soldadura de radiadores", r: [17.5, 7, 27.5, 26] },
-      { id: "laser", k: "Corte láser de tubos", r: [69, 46.8, 19.5, 12.4] },
+      { id: "laser", k: "Corte láser de perfiles", r: [69, 46.8, 19.5, 12.4] },
       { id: "hermeticidad", k: "Prueba de hermeticidad («FAT TEST»)", r: [55.5, 47.3, 9.6, 12.6] },
       { id: "pintura", k: "Pintura y curado", r: [48.5, 6.5, 44.5, 25.5] }
     ]
