@@ -624,6 +624,12 @@ $$(".vtabs button").forEach(b => b.addEventListener("click", () => showView(b.da
 arrowNav($(".vtabs"), "button", b => showView(b.dataset.v, true));
 
 /* ---------------- Sources ---------------- */
+$("#panel-financiero").insertAdjacentHTML("beforeend", `
+  <div class="sec panel" id="fuentes">
+    <h2>Fuentes</h2>
+    <p class="muted">Cada cifra indica archivo y hoja, celda o página. Los enlaces internos se configuran en <code>data.js</code> (campo <code>url</code>) para apuntar al repositorio corporativo autorizado.</p>
+    <div class="scroll"><table class="stack" id="sources"></table></div>
+  </div>`);
 $("#sources").innerHTML = `<thead><tr><th>Archivo</th><th>Contenido</th><th>Estado</th><th>Acceso</th></tr></thead><tbody>${
   Object.entries(R.SOURCES).map(([k, s]) => `<tr><td><b>${esc(s.file)}</b></td><td class="small">${esc(s.note)}</td><td>${badge(s.status)}</td><td>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">Enlace interno</a>` : s.local ? `<a href="${esc(s.local)}" target="_blank" rel="noopener">Abrir copia</a>` : '<span class="muted small">Enlace interno por configurar</span>'}</td></tr>`).join("")}</tbody>`;
 
