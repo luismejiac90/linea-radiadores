@@ -150,9 +150,9 @@ $("#panel-equipos").innerHTML = `
     ${R.STATIONS.map(renderStation).join("")}
   </div>
   <div class="sec panel">
-    <h3>Estructura de líneas de la Equip List</h3>
-    <p class="small muted">Línea 1: fabricación de paneles (pasos 01 a 11) · Línea 2: corte de perfilería y soldadura de módulos · Línea 3: prueba de hermeticidad · Línea 4: alistamiento y pintura. ${cite({ s: "matriz", loc: "Equip List, figura incrustada" })}</p>
-    <img src="assets/eq/flujo-lineas-v2.png" alt="Flujo de fabricación de radiadores, líneas 1 a 4" style="max-width:100%;cursor:zoom-in" data-zoom="Estructura de líneas">
+    <h3>Estructura general del proceso de los equipos y sus líneas</h3>
+    <p class="small muted">Línea 1: fabricación de paneles (pasos 01 a 10) · Línea 2: corte de perfilería y soldadura de módulos (11 y 12) · Línea 3: prueba de hermeticidad (13) · Línea 4: alistamiento y pintura (14).</p>
+    <img src="assets/eq/estructura-proceso.jpg" alt="Flujo de fabricación de radiadores, líneas 1 a 4" style="max-width:100%;cursor:zoom-in" data-zoom="Estructura general del proceso">
   </div>`;
 $$(".flow button").forEach(b => b.addEventListener("click", () => {
   const d = $("#st-" + b.dataset.st); d.open = true;
