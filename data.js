@@ -285,11 +285,11 @@ window.RIS = (function () {
       notas: []
     },
     {
-      id: "despacho", n: 9, name: "Fixture / Logística", short: "Fixture / Logística", prov: { origen: "Nacional", nombre: "Relianz HWE" },
+      id: "despacho", n: 9, name: "Fixture / Logística", short: "Fixture / Logística", prov: { origen: "Nacional", nombre: "Metalmecánicos SOE" },
       funcion: "Fixtures de manipulación e izaje, logística interna, almacenamiento temporal y despacho del radiador terminado al cliente.",
-      cantidad: "1 zona de almacenamiento + despacho.", automatizacion: "Manual.",
-      capacidad: [ { v: "Pendiente en el VSM · 1 operador en almacenamiento y 1 en despacho", tipo: "vsm", cite: { s: "vsm", loc: "Storage / Despacho, pág. 1" } } ],
-      dimensiones: null, servicios: { spec: true }, proveedor: "No aplica.",
+      cantidad: [ "35 bases de paneles.", "40 bases de radiadores.", "21 herramientas de colgado." ], automatizacion: "Manual.",
+      capacidad: [ { v: "En proceso de cálculo en VSM · 1 operador en almacenamiento y 1 en despacho", tipo: "vsm", cite: { s: "vsm", loc: "Storage / Despacho, pág. 1" } } ],
+      dimensiones: { v: "Dimensiones variables según cada ítem." }, servicios: { v: "No aplica" }, proveedor: "No aplica.",
       interfaces: "Entrada: pintura y curado (FIFO). Salida: cliente (flujo directo).",
       estado: "soe", img: null,
       fuentes: [ { s: "vsm", loc: "pág. 1" }, { s: "layout", loc: "RIS 3-2" } ], notas: []
