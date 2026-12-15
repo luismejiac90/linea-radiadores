@@ -28,7 +28,8 @@ window.RIS = (function () {
     disc:  { label: "Discrepancia: pendiente de validación", tone: "bad" },
     noadj: { label: "Archivo no adjunto",      tone: "pend" },
     cot:   { label: "Cotizado",                tone: "ok" },
-    soe:   { label: "En Proceso SOE",          tone: "warn" }
+    soe:   { label: "En Proceso SOE",          tone: "warn" },
+    finr:  { label: "En proceso Financiero RELIANZ", short: "Financiero RELIANZ", tone: "warn" }
   };
 
   const DATATYPE = {
@@ -81,7 +82,7 @@ window.RIS = (function () {
     { id: "area", title: "Confirmar el área en SE Galapa", detail: "Aprobar la ubicación de la línea y las adecuaciones estimadas en USD 630.448 (COP 2.112 millones, base 2027, sin IVA, a TRM 3.350).", owner: "Infraestructura & Mantenimiento Relianz", prereq: "Layout RIS 3-2 revisado y datos de ingeniería pendientes (cargas, fundaciones, potencia disponible).", status: "apr", cite: { s: "matriz", loc: "Area adjustments!G53:H53" } },
     { id: "agencia", next: true, title: "Contratar la agencia independiente de verificación", detail: "Verificación documental, de identidad y capacidad, y testificación de un piloto en cada planta finalista, bajo SDC-202759. Valor estimado entre USD 3.500 y USD 5.000.", owner: "SOE", prereq: "Oferta formal de SOE y protocolo del piloto. La gestión se realizará con SGS o Bureau Veritas.", status: "soe", cite: { s: "ris", loc: "Ruta de validación" } },
     { id: "visita", title: "Autorizar la visita de Relianz a China", detail: "En esta segunda instancia de preparación técnica, previa al despacho de la planta de radiadores, participarán el ingeniero PMP, para verificar el alcance, cronograma y compromisos del proyecto, y un ingeniero de Mantenimiento, para revisar el ensamble y operación de los equipos, repuestos y requisitos de servicio. Su participación permitirá validar la preparación para la instalación y la entrega a Operaciones SE.", owner: "SOE - Aviatur", prereq: "Revisión del informe del piloto de la agencia.", status: "soe", cite: { s: "viaje", loc: "Presupuesto 2!D15" } },
-    { id: "finanzas", title: "Cerrar la conciliación financiera con SOE", detail: "Conciliar Equip List (USD 2.024.913) con el modelo financiero (inversión inicial USD 2.150.868) frente al presupuesto aprobado.", owner: "SOE", prereq: "Actualización de ofertas, logística e impuestos validados.", status: "conc", cite: { s: "matriz", loc: "Equip List!H5 · Financial analysis!C70" } },
+    { id: "finanzas", title: "Cerrar la conciliación financiera con SOE", detail: "Conciliar con el área financiera los ajustes necesarios para el año 2027 y los datos recibidos de los proveedores a través de SOE, y generar el cronograma de pagos para ver la distribución de gastos del proyecto.", owner: "RIS", prereq: "Ofertas completas de los proveedores seleccionados y ofertas del equipo COMEX e Impuestos.", status: "finr", cite: { s: "matriz", loc: "Equip List!H5 · Financial analysis!C70" } },
     { id: "adjudicacion", title: "Adjudicar los paquetes de compra", detail: "Paneles, ensamble y soldadura, y pintura, por cumplimiento técnico y mejor costo total instalado.", owner: null, prereq: "Validaciones cerradas: piloto, visita, conciliación y evaluación técnica de pintura.", status: "pend", cite: { s: "ris", loc: "Criterio de adjudicación" } }
   ];
 
