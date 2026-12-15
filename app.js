@@ -68,15 +68,7 @@ $("#scope").innerHTML = `
     <div class="caps">${SC.capacity.map(c => `<div class="cap"><span>${esc(c.k)}</span><b>${esc(c.v)}</b><small>${esc(c.n)}</small></div>`).join("")}</div>
     <h3 class="sc-h">Cómo está compuesta la planta</h3>
     <ol class="stages">${SC.stages.map(s => `<li><button data-goto="${s.st}"><b>${esc(s.k)}</b><span>${esc(s.v)}</span></button></li>`).join("")}</ol>
-    <details class="sc-more">
-      <summary>Especificaciones del producto a fabricar | (Hacer clic y Desplegar para ver más detalles)</summary>
-      <div class="sc-spec">
-        <dl class="fields">${SC.specs.map(x => `<dt>${esc(x.k)}</dt><dd>${esc(x.v)}</dd>`).join("")}</dl>
-        <figure class="fig"><img src="${esc(SC.drawing.img)}" alt="Plano Siemens ${esc(SC.drawing.code)} del radiador tipo tubo" data-zoom="Plano Siemens ${esc(SC.drawing.code)}">
-          <figcaption><ul>${SC.drawing.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul>${srcHref("siemens") ? `<a class="btn pri" href="${esc(srcHref("siemens"))}" target="_blank" rel="noopener">Abrir PDF del plano</a>` : ""}</figcaption></figure>
-      </div>
-    </details>
-    <p class="small muted sc-src">${cite(SC.cite)} ${cite({ s: "siemens", loc: SC.drawing.code })}</p>
+    <p class="small muted sc-src">${cite(SC.cite)}</p>
   </div>`;
 $$("#scope [data-goto]").forEach(b => b.addEventListener("click", () => openStation(b.dataset.goto)));
 function openStation(id) { go("equipos"); const d = $("#st-" + id); if (!d) return; d.open = true; d.scrollIntoView(); $("summary", d).focus({ preventScroll: true }); }
@@ -407,7 +399,7 @@ const pkgs = {
     </div>
     <div class="panel sec"><h4>Área propuesta y registro fotográfico</h4>
       <div class="photos">${D.photos.map(p => `<img src="assets/area/${p}.jpg" alt="Área SE Galapa" loading="lazy" data-zoom="Área SE Galapa">`).join("")}<img src="assets/area/plano-area.jpg" alt="Plano de áreas de almacén" loading="lazy" data-zoom="Plano de áreas (Area adjustments)"></div>
-      <p class="small muted">${cite({ s: "matriz", loc: "Area adjustments, imágenes incrustadas" })} · Interfaces de instalación y zonas en la pestaña Layout y VSM.</p></div>`,
+      <p class="small muted">${cite({ s: "matriz", loc: "Area adjustments, imágenes incrustadas" })} · Interfaces de instalación y zonas en la pestaña Planos &amp; Flujo VSM.</p></div>`,
   E: () => pkgHead("E", E, [["Estimación base", "SDC-176022"], ["Logística", money(E.lines[0].v)], ["Impuestos", money(E.lines[1].v)], ["Total estimado", money(E.lines[0].v + E.lines[1].v)]]) +
     `<div class="two">
       <div class="panel"><h4>Estimados ${badge("val")}</h4>
@@ -510,13 +502,23 @@ $$(".pkchip").forEach(b => b.addEventListener("click", () => { showPkg(b.dataset
 document.addEventListener("click", e => { const j = e.target.closest("[data-jumpel]"); if (j) $("#equip-list").scrollIntoView(); });
 showPkg("A");
 
-/* ---------------- Tab 4: Layout y VSM ---------------- */
+/* ---------------- Tab 3: Planos & Flujo VSM ---------------- */
 const L = R.LAYOUT, V = R.VSM;
 const demandH = V.demand / (V.days * V.shifts * V.hours);
 const capRows = V.steps.flatMap(s => [s.feeder ? { ...s.feeder, k: s.feeder.k } : null, s]).filter(Boolean);
 $("#panel-layout-vsm").innerHTML = `
   <div class="sec">
-    <h2>Layout preliminar y mapa de flujo de valor</h2>
+    <h2>Planos &amp; Flujo VSM</h2>
+    <p class="lead">En esta sección encontrará datos del área con sus equipos y el flujo de valor del proceso.</p>
+    <details class="sc-more" style="margin:0 0 18px">
+      <summary>Especificaciones del producto a fabricar | (Hacer clic y Desplegar para ver más detalles)</summary>
+      <div class="sc-spec">
+        <dl class="fields">${SC.specs.map(x => `<dt>${esc(x.k)}</dt><dd>${esc(x.v)}</dd>`).join("")}</dl>
+        <figure class="fig"><img src="${esc(SC.drawing.img)}" alt="Plano Siemens ${esc(SC.drawing.code)} del radiador tipo tubo" data-zoom="Plano Siemens ${esc(SC.drawing.code)}">
+          <figcaption><ul>${SC.drawing.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul>${srcHref("siemens") ? `<a class="btn pri" href="${esc(srcHref("siemens"))}" target="_blank" rel="noopener">Abrir PDF del plano</a>` : ""}</figcaption></figure>
+      </div>
+      <p class="small muted" style="padding:0 18px 14px;margin:0">${cite({ s: "siemens", loc: SC.drawing.code })}</p>
+    </details>
     <div class="vtabs" role="tablist" aria-label="Vista">
       <button class="btn pri" role="tab" aria-selected="true" data-v="lay" id="vt-lay">Layout ${esc(L.version)} · SE Galapa</button>
       <button class="btn" role="tab" aria-selected="false" data-v="vsm" id="vt-vsm" tabindex="-1">VSM de la línea</button>
