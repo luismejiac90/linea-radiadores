@@ -31,11 +31,11 @@ $("#h-org").textContent = H.org;
 $("#h-title").textContent = H.title;
 const nextDec = R.DECISIONS.find(d => d.next) || R.DECISIONS[0];
 $("#h-facts").innerHTML = [
-  ["Producto", "Radiadores tipo tubo", "Para transformadores refrigerados por aceite"],
-  ["Ubicación propuesta", "SE Galapa", "Área pendiente de aprobación"],
-  ["Presupuesto aprobado", money(H.budget.v, H.budget.cur), "Registrado en el charter"],
-  ["Próxima decisión", `<a href="#abastecimiento" class="hlink">${esc(nextDec.title)}</a>`, nextDec.owner ? "Responsable: " + nextDec.owner : "Responsable por confirmar"]
-].map(([a, b, c]) => `<div><dt>${a}</dt><dd>${b}<small>${esc(c)}</small></dd></div>`).join("");
+  ["Producto", "Radiadores", esc("Para transformadores refrigerados por aceite")],
+  ["Ubicación", "SE Galapa", `${esc("Área pendiente por aprobación del equipo SE y directivos")}<br><a class="hlink" href="${esc(H.mapUrl)}" target="_blank" rel="noopener">Ver ubicación en Google Maps ↗</a>`],
+  ["Equipo del proyecto", `<ul class="team">${H.team.map(n => `<li>${esc(n)}</li>`).join("")}</ul>`, ""],
+  ["Próxima decisión", `<a href="#abastecimiento" class="hlink">${esc(nextDec.title)}</a>`, esc(nextDec.owner ? "Responsable: " + nextDec.owner : "Responsable por confirmar")]
+].map(([a, b, c]) => `<div><dt>${a}</dt><dd>${b}${c ? `<small>${c}</small>` : ""}</dd></div>`).join("");
 $("#h-meta").textContent = `Capacidad de diseño: 200 radiadores/mes · ${H.startup} · Actualizado: ${H.updated}`;
 
 /* ---------------- Alcance ---------------- */

@@ -65,11 +65,13 @@ window.RIS = (function () {
     org: "RELIANZ Industrial Solutions (RIS)",
     title: "Proyecto Línea de fabricación de radiadores para transformadores",
     scope: "Radiadores tipo tubo para transformadores refrigerados por aceite. Tipo manzana: posible expansión futura.",
-    location: "SE Galapa (propuesta)",
+    location: "SE Galapa",
     budget: { v: 2100000, cur: "USD", cite: { s: "charter", loc: "Presupuesto aprobado" } },
     reference: "Referencia VSM: 200 radiadores/mes",
     startup: "Puesta en marcha: se definirá en el Plan Detallado de Trabajo (PDT)",
-    updated: "15-dic-2026"
+    updated: "15-dic-2026",
+    mapUrl: "https://maps.app.goo.gl/WM7Lj1qRxMJZKDXq8",
+    team: [ "Carlos Gavilanes", "Jair Orellano", "Alfredo Granados", "Luis Mejia" ]
   };
 
   /* ---------- Decisiones para avanzar a compra ----------
