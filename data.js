@@ -260,7 +260,9 @@ window.RIS = (function () {
     {
       id: "pintura", n: 8, name: "Pintura electrostática (Línea 4)", short: "Pintura y curado", prov: { origen: "Nacional", nombre: "SIFAP" },
       funcion: "Aplicación electrostática de imprimante y acabado en colores diferentes (bicapa obligatoria), con horno de curado de ambas capas y puentes grúa para la transferencia entre etapas.",
-      cantidad: "1 cabina (configuración en evaluación) + 1 horno de curado + puentes grúa.", automatizacion: "Manual o semiautomática escalable (preferencia RIS).",
+      cantidad: "01 Cabina de pintura (contiene conveyor automático, 01 cabina de pintura manual y 01 horno de curado).",
+      cantidadList: { title: "Horno", items: [ ["Modelo", "HPB 904PD"], ["Operación", "Automático"], ["Tecnología", "Convección forzada"], ["Capacidad", "700.000 NTU/h"], ["Temperatura máxima", "220 °C"], ["Control", "Tablero eléctrico"] ] },
+      automatizacion: "Línea semiautomática (línea de conveyor automática, aplicación de pintura manual y curado por lotes).",
       capacidad: [
         { v: "15 radiadores bicapa completamente curados por turno de 8 h (criterio SAT)", tipo: "req", cite: { s: "pintura", loc: "Base de evaluación!C4" } },
         { v: "2 turnos → 30 radiadores/día · 1,875 radiadores/h · takt 32 min", tipo: "calc", cite: { s: "pintura", loc: "Capacidad de producción!B10:B11" } },
@@ -268,16 +270,19 @@ window.RIS = (function () {
         { v: "VSM original: 15 Radiator/h · 4 operadores (corregido al criterio SAT)", tipo: "vsm", cite: { s: "vsm", loc: "Coating and curate line, pág. 1" } }
       ],
       dimensiones: { v: "Área disponible 25 × 10 m · pieza máx. 1.500 × 520 × 900 mm · masa 280 kg", tipo: "req", cite: { s: "pintura", loc: "Base de evaluación!C12, C15, C16" } },
-      servicios: { spec: true, extra: "Horno de curado eléctrico preferido · pistolas de 60–100 kV, transferencia > 85 %. La gelificación intermedia no es exigida por RIS (confirmar con fichas técnicas)." },
+      servicios: { list: [
+        { k: "Alimentación eléctrica del equipo", v: "460 V ±10 %" },
+        { k: "Frecuencia", v: "60 Hz" },
+        { k: "Aire comprimido", v: "6 a 7 bar · HR 85 %" },
+        { k: "Gas", v: "Natural o GLP" },
+        { k: "Otras tensiones requeridas", v: "220 V (pistolas de aspersión)" }
+      ] },
       proveedor: "Equip List: SIFAP / Neumática del Caribe. Evaluación SOE: IMBronko, Equintec, Grupo Morga, SIFAP, Hebei Hanna.",
       interfaces: "Entrada: limpieza química. Salida: almacenamiento (FIFO) y despacho.",
-      estado: "soe", img: "assets/eq/paintbooth.jpg",
+      estado: "cot", img: "assets/eq/pintura-1.jpg", wide: true, gallery: true, imgs: [ { src: "assets/eq/pintura-1.jpg", cap: "Cabina de pintura y recuperación de polvo" }, { src: "assets/eq/pintura-2.jpg", cap: "Conveyor aéreo automático" }, { src: "assets/eq/pintura-3.jpg", cap: "Tableros de control y supervisión del horno de polimerizado" } ],
       precio: { v: 200000, cur: "USD", base: "Presupuesto de referencia (inversión total objetivo)", cite: { s: "pintura", loc: "Base de evaluación!C18" } },
       fuentes: [ { s: "pintura", loc: "Base de evaluación · Ofertas!fila 8" }, { s: "matriz", loc: "Equip List!filas 32-36" }, { s: "vsm", loc: "pág. 1" } ],
-      notas: [
-        { t: "disc", x: "Equip List estima la Línea 4 en USD 180.000 (H32); la matriz V6 fija USD 200.000 como referencia. Se usa USD 200.000; la diferencia queda para conciliación." },
-        { t: "disc", x: "Equip List (fila 34) describe un «sistema de pintura electrostática húmeda» que aplica polvo. Tecnología pendiente de validación." }
-      ]
+      notas: []
     },
     {
       id: "despacho", n: 9, name: "Fixture / Logística", short: "Fixture / Logística", prov: { origen: "Nacional", nombre: "Relianz HWE" },

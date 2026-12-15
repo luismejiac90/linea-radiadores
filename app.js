@@ -114,7 +114,7 @@ function renderStation(s) {
       <div>
         <dl class="fields">
           ${fieldRow("Función", esc(s.funcion))}
-          ${fieldRow("Cantidad", val(s.cantidad) + (s.cantidadTipo ? " " + dtag(s.cantidadTipo) + cite(s.cantidadCite) : ""))}
+          ${fieldRow("Cantidad", val(s.cantidad) + (s.cantidadList ? `<div class="spec qty"><b>${esc(s.cantidadList.title)}</b><ul>${s.cantidadList.items.map(i => `<li><span>${esc(i[0])}:</span> <b>${esc(i[1])}</b></li>`).join("")}</ul></div>` : "") + (s.cantidadTipo ? " " + dtag(s.cantidadTipo) + cite(s.cantidadCite) : ""))}
           ${fieldRow("Automatización", val(s.automatizacion))}
           ${fieldRow("Capacidad y unidad", caps + (s.proceso ? procesoHTML(s.proceso) : ""))}
           ${fieldRow("Dimensiones", typed(s.dimensiones))}
@@ -126,7 +126,7 @@ function renderStation(s) {
           ${fieldRow("Fuente", s.fuentes.map(cite).join(" "))}
         </dl>
         ${notes}
-        ${s.wide ? `<div class="media-wide">${(s.imgs || []).map(f => `<figure class="fig"><img src="${esc(f.src)}" alt="${esc(f.cap)}" loading="lazy" data-zoom="${esc(f.cap)}"><figcaption>${esc(f.cap)}</figcaption></figure>`).join("")}${s.video ? `<figure class="fig vid"><video controls preload="none" playsinline poster="${esc(s.video.poster)}" src="${esc(s.video.src)}"></video><figcaption>${esc(s.video.cap)}</figcaption></figure>` : ""}</div>` : ""}
+        ${s.wide ? `<div class="media-wide${s.gallery ? " gal" : ""}">${(s.imgs || []).map(f => `<figure class="fig"><img src="${esc(f.src)}" alt="${esc(f.cap)}" loading="lazy" data-zoom="${esc(f.cap)}"><figcaption>${esc(f.cap)}</figcaption></figure>`).join("")}${s.video ? `<figure class="fig vid"><video controls preload="none" playsinline poster="${esc(s.video.poster)}" src="${esc(s.video.src)}"></video><figcaption>${esc(s.video.cap)}</figcaption></figure>` : ""}</div>` : ""}
         ${items}
       </div>
       ${s.img && !s.wide ? `<div class="figs">${(s.imgs || [{ src: s.img, cap: "Imagen: Equip List, columna G o figura incrustada." }]).map(f => `<figure class="fig"><img src="${esc(f.src)}" alt="${esc(f.cap || s.name)}" loading="lazy" data-zoom="${esc(f.cap || s.name)}"><figcaption>${esc(f.cap)}</figcaption></figure>`).join("")}${s.video ? `<figure class="fig vid side"><video controls preload="none" playsinline poster="${esc(s.video.poster)}" src="${esc(s.video.src)}"></video><figcaption>${esc(s.video.cap)}</figcaption></figure>` : ""}</div>` : ""}

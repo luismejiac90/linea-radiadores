@@ -429,3 +429,11 @@ tr.muted td{color:var(--mute)}
 .proc-tbl td:nth-child(4){grid-column:2/4;font-size:13px}
 .proc-tbl tbody tr:nth-child(even){background:#faf9f6}
 }
+/* v3.16: galería de pintura y lista en cantidad */
+.spec.qty{margin-top:8px}
+.media-wide.gal{grid-template-columns:1.62fr 1fr;align-items:start}
+.media-wide.gal .fig:nth-child(3){grid-column:1/-1}
+.media-wide.gal .fig img{height:auto}
+@media(max-width:700px){.media-wide.gal{grid-template-columns:minmax(0,1fr)}}
+.media-wide.gal .fig:nth-child(-n+2) img{height:380px;object-fit:cover}
+@media(max-width:700px){.media-wide.gal .fig:nth-child(-n+2) img{height:auto}}
