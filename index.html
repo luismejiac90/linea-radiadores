@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyecto Línea de fabricación de radiadores para transformadores</title>
+<meta name="claude:search" content="Web interna de proyecto industrial con alcance de planta y cuatro pestañas: equipos y proceso, análisis financiero con gráficas, abastecimiento con lista de equipos, y layout con mapa de flujo de valor. Se navega por fichas desplegables de estaciones, tablas de conciliación de inversión, paquetes de compra y visores ampliables de planos. Encabezado carbón con logotipo y acento amarillo corporativo sobre fondo claro; similar a un tablero de proyecto o expediente técnico de inversión.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table');const h=t.tHead?t.tHead.rows[0]:t.rows[0];c.dataset.l=h&&h.cells[i]?h.cells[i].textContent:''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brandbar"><img src="assets/brand/relianz-blanco.png" alt="Relianz Industrial Solutions" class="logo"><span class="tagline">Uso interno · RIS</span></div>
+    <p class="org" id="h-org"></p>
+    <h1 id="h-title"></h1>
+    <dl class="facts" id="h-facts"></dl>
+    <p class="meta" id="h-meta"></p>
+  </div>
+</header>
+
+<section class="scope" id="scope" aria-label="Alcance del proyecto"></section>
+
+<nav class="tabs" aria-label="Secciones">
+  <div class="wrap" role="tablist" id="tablist">
+    <button role="tab" id="tab-equipos" aria-controls="panel-equipos" data-tab="equipos">Equipos y proceso</button>
+    <button role="tab" id="tab-abastecimiento" aria-controls="panel-abastecimiento" data-tab="abastecimiento">Abastecimiento</button>
+    <button role="tab" id="tab-layout-vsm" aria-controls="panel-layout-vsm" data-tab="layout-vsm">Layout y VSM</button>
+    <button role="tab" id="tab-financiero" aria-controls="panel-financiero" data-tab="financiero">Análisis financiero</button>
+  </div>
+</nav>
+
+<main id="main" class="wrap">
+  <section role="tabpanel" id="panel-equipos" aria-labelledby="tab-equipos" tabindex="0"></section>
+  <section role="tabpanel" id="panel-abastecimiento" aria-labelledby="tab-abastecimiento" tabindex="0" hidden></section>
+  <section role="tabpanel" id="panel-layout-vsm" aria-labelledby="tab-layout-vsm" tabindex="0" hidden></section>
+  <section role="tabpanel" id="panel-financiero" aria-labelledby="tab-financiero" tabindex="0" hidden></section>
+</main>
+
+<footer class="foot" id="fuentes-block">
+  <div class="wrap">
+    <h2>Fuentes</h2>
+    <p class="muted">Cada cifra indica archivo y hoja, celda o página. Los enlaces internos se configuran en <code>data.js</code> (campo <code>url</code>) para apuntar al repositorio corporativo autorizado.</p>
+    <div class="scroll"><table class="stack" id="sources"></table></div>
+    <img src="assets/brand/one-source.png" alt="Sectores atendidos por Relianz" class="sectors">
+    <p class="muted small">Uso interno RIS. Contenido centralizado en data.js; la interfaz no requiere cambios para actualizar cifras, estados o responsables.</p>
+  </div>
+</footer>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-t">
+  <div class="modal-bar"><strong id="modal-t"></strong><button class="btn" id="modal-x" aria-label="Cerrar">Cerrar ✕</button></div>
+  <div class="modal-body" id="modal-body"></div>
+</div>
+
+<script src="data.js"></script>
+<script src="data-excel.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
