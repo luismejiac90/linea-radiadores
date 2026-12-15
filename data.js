@@ -210,15 +210,15 @@ window.RIS = (function () {
       ]
     },
     {
-      id: "hermeticidad", n: 6, name: "Prueba de hermeticidad (Línea 3)", short: "Hermeticidad", prov: { origen: "Nacional", nombre: "Relianz HWE" },
-      funcion: "Verifica la estanqueidad del radiador soldado aplicando presión y detectando fugas en uniones y componentes.",
+      id: "hermeticidad", n: 6, name: "Prueba de hermeticidad (Línea 3)", short: "Hermeticidad", prov: { origen: "Nacional", nombre: "Metalmecánicos SOE" },
+      funcion: "El radiador se conecta a una fuente de aire comprimido regulado, se presuriza al valor establecido en el procedimiento de prueba y se sumerge para inspección visual de fugas. La aceptación se basa en la ausencia de burbujas durante el tiempo de observación definido.",
       cantidad: "1 tanque.", automatizacion: "Manual.",
       capacidad: [ { v: "6 radiadores/h · 2 operadores", tipo: "vsm", cite: { s: "vsm", loc: "FAT test / Piscina, pág. 1" } } ],
       dimensiones: { v: "3,3 × 2 × 1,2 m (6,6 m²); tanque en acero inoxidable con refuerzos", tipo: "prov", cite: { s: "matriz", loc: "Equip List!J31:N31" } },
-      servicios: { spec: true },
-      proveedor: "Otro (por definir).",
+      servicios: { spec: true, only: ["Aire comprimido", "Agua de enfriamiento"] },
+      proveedor: "En validación de la operación, pendiente recibir Análisis de costos y Diseño propuesto de la piscina por parte de HWE.",
       interfaces: "Entrada: soldadura. Salida: preparación química y pintura (FIFO de ensamble).",
-      estado: "soe", img: "assets/eq/leaktank.jpg",
+      estado: "cot", img: "assets/eq/tanque-hermeticidad.jpg", imgs: [ { src: "assets/eq/tanque-hermeticidad.jpg", cap: "Tanque de inmersión para radiadores de transformador" } ],
       precio: { v: 12000, cur: "USD", base: "Estimado", cite: { s: "matriz", loc: "Equip List!H31" } },
       fuentes: [ { s: "matriz", loc: "Equip List!fila 31" }, { s: "vsm", loc: "pág. 1" } ],
       notas: [ { t: "info", x: "El VSM y el layout rotulan esta estación como «FAT TEST». Es la prueba de hermeticidad de producción, distinta del FAT contractual de los equipos." } ]

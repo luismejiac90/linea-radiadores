@@ -83,13 +83,14 @@ function openStation(id) { go("equipos"); const d = $("#st-" + id); if (!d) retu
 
 /* ---------------- Tab 1: Equipos y proceso ---------------- */
 function fieldRow(label, content) { return `<dt>${label}</dt><dd>${content}</dd>`; }
-function specHTML(extra) {
+function specHTML(extra, only) {
   const S = R.SPEC_EQ;
+  const its = only ? S.items.filter(i => only.includes(i.k)) : S.items;
   return `<div class="spec"><b>${esc(S.title)}</b> ${dtag("req")} ${cite({ s: "ris", loc: "Especificación de equipos" })}
-    <ul>${S.items.map(i => `<li><span>${esc(i.k)}:</span> <b>${esc(i.v)}</b></li>`).join("")}</ul>
-    <p class="spec-rule">${esc(S.rule)}</p>${extra ? `<p class="small muted">${esc(extra)}</p>` : ""}</div>`;
+    <ul>${its.map(i => `<li><span>${esc(i.k)}:</span> <b>${esc(i.v)}</b></li>`).join("")}</ul>
+    ${only ? "" : `<p class="spec-rule">${esc(S.rule)}</p>`}${extra ? `<p class="small muted">${esc(extra)}</p>` : ""}</div>`;
 }
-function typed(x) { if (x && x.spec) return specHTML(x.extra); return x == null ? PEND : `<span class="line">${esc(x.v)} ${dtag(x.tipo)} ${cite(x.cite)}</span>`; }
+function typed(x) { if (x && x.spec) return specHTML(x.extra, x.only); return x == null ? PEND : `<span class="line">${esc(x.v)} ${dtag(x.tipo)} ${cite(x.cite)}</span>`; }
 function renderStation(s) {
   const caps = s.capacidad ? s.capacidad.map(typed).join("") : PEND;
   const items = s.items ? `
